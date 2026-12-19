@@ -1,5 +1,7 @@
 const express = require('express');
 
+const cors = require('cors')
+
 const VALID_STATUSES = ['Pending', 'In Progress', 'Completed'];
 
 function isValidDate(value) {
@@ -15,6 +17,10 @@ function isValidDate(value) {
 
 function createApp(db) {
     const app = express();
+
+    app.use(cors({
+        origin: 'https://sudu-production-dashboard.vercel.app'
+    }))
 
     app.use(express.json());
 
