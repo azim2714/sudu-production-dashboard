@@ -5,6 +5,12 @@
 A web-based production order management dashboard built with Vue 3 and Node.js. 
 The application allows users to view, create, update, search, and manage production orders.
 
+## Live Demo
+
+**Frontend:** https://sudu-production-dashboard.vercel.app
+
+**Backend API:** https://sudu-production-dashboard.onrender.com/api/orders
+
 ## Features
 
 - **Production Order Management** – Create and manage production orders with product names, quantities, and due dates.
@@ -73,8 +79,6 @@ sudu-production-dashboard/
 
 ## Installation & Setup
 
-## Installation & Setup
-
 1. Clone the repository:
    ```bash
    git clone <repository-url>
@@ -111,6 +115,30 @@ npm run dev
 
 Open the local URL provided by Vite in your browser to access the dashboard.
 
+## Deployment
+
+The application is deployed using the following services:
+
+| Component | Platform | Hosting |
+|---|---|---|
+| Frontend | Vercel | Vue 3 + Vite |
+| Backend | Render | Node.js + Express |
+| Database | SQLite | better-sqlite3 |
+
+Both frontend and backend are connected to the same GitHub repository
+and configured for automatic deployment when changes are pushed.
+
+### Environment Variables
+
+The frontend uses the following environment variable:
+
+| Variable | Description |
+|---|---|
+| VITE_API_URL | Base URL of the backend API |
+
+For local development, the Vite proxy forwards API requests
+to the local Express server.
+
 ## Running Tests
 
 **Backend tests:**
@@ -139,9 +167,23 @@ The database and `production_orders` table are created automatically when the ba
 | status | TEXT | Order status (defaults to Pending) |
 | due_date | TEXT | Production due date |
 
+### Deployment Note
+
+The application uses SQLite with local filesystem storage.
+
+The backend is hosted on Render's free tier, which uses
+ephemeral storage. Database changes may be lost when the
+service restarts or is redeployed.
+
+The deployed application is intended for demonstration purposes.
+
 ## API Documentation
 
-Base URL: `http://localhost:3000`
+### API Base URLs
+
+**Local:** `http://localhost:3000`
+
+**Production:** `https://sudu-production-dashboard.onrender.com`
 
 | Method | Endpoint | Description |
 |---|---|---|
