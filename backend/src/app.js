@@ -19,7 +19,10 @@ function createApp(db) {
     const app = express();
 
     app.use(cors({
-        origin: 'https://sudu-production-dashboard.vercel.app'
+        origin: [
+            'https://sudu-production-dashboard.vercel.app',
+            'https://sudu-production-dashboard-fhwioo6bu-lightning-810b.vercel.app'
+        ]
     }))
 
     app.use(express.json());
