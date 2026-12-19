@@ -42,6 +42,7 @@ The application allows users to view, create, update, search, and manage product
 
 ## Project Structure
 
+```text
 sudu-production-dashboard/
 ├── frontend/
 │   └── src/
@@ -63,6 +64,7 @@ sudu-production-dashboard/
 │       └── orders.test.js
 │
 └── README.md
+```
 
 ## Prerequisites
 
