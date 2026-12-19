@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import axios from 'axios'
 
+const API_URL = import.meta.env.VITE_API_URL || ''
+
 export const useOrdersStore = defineStore('orders', {
   state: () => ({
     orders: [],
@@ -84,7 +86,7 @@ export const useOrdersStore = defineStore('orders', {
       this.error = null
 
       try {
-        const response = await axios.get('/api/orders')
+        const response = await axios.get(`${API_URL}/api/orders`)
         this.orders = response.data
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to load orders.'
@@ -97,7 +99,7 @@ export const useOrdersStore = defineStore('orders', {
       this.error = null
 
       try {
-        const response = await axios.post('/api/orders', orderData)
+        const response = await axios.post(`${API_URL}/api/orders`, orderData)
         this.orders.unshift(response.data)
         return true
       } catch (error) {
@@ -110,7 +112,10 @@ export const useOrdersStore = defineStore('orders', {
       this.error = null
 
       try {
-        const response = await axios.patch(`/api/orders/${id}`, { status })
+        const response = await axios.patch(
+          `${API_URL}/api/orders/${id}`,
+          { status }
+        )
 
         const index = this.orders.findIndex(order => order.id === id)
 
