@@ -19,18 +19,10 @@ function createApp(db) {
     const app = express();
 
     app.use(cors({
-        origin: (origin, callback) => {
-            if (
-                !origin ||
-                origin === 'https://sudu-production-dashboard.vercel.app' ||
-                /^https:\/\/sudu-production-dashboard-[a-z0-9]+-lightning-810b\.vercel\.app$/.test(origin)
-            ) {
-                callback(null, true)
-            } else {
-                callback(new Error('Not allowed by CORS'))
-            }
-        }
-    }))
+        origin: /^https:\/\/sudu-production-dashboard.*\.vercel\.app$/,
+        methods: ['GET', 'POST', 'PATCH', 'OPTIONS'],
+        allowedHeaders: ['Content-Type']
+    }));
 
     app.use(express.json());
 
